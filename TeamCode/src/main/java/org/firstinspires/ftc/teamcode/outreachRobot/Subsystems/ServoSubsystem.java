@@ -10,7 +10,7 @@ public class ServoSubsystem{
         servoA.wait();
     }
     public int getHashCode(){
-        servoA.hashCode();
+        return servoA.hashCode();
     }
     public void close(){
         servoA.close();

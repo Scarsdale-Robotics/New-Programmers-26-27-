@@ -5,7 +5,9 @@ public class ServoSubsystem{
     private Servo servoA;
     public ServoSubsystem(Servo servoA){
         this.servoA = servoA;
-        servoA.
+    }
+    public void waiting() throws InterruptedException {
+        servoA.wait();
     }
     public int getHashCode(){
         servoA.hashCode();

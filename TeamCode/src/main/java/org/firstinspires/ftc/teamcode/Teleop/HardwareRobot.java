@@ -17,6 +17,7 @@ public class HardwareRobot {
     public final Motor rightBack;
     public final Motor rightFront;
     public final GoBildaPinpointDriver pinpoint;
+    public final Servo s;
 
     public HardwareRobot(HardwareMap hardwareMap) {
         leftFront = new Motor(hardwareMap, "lfw", Motor.GoBILDA.RPM_312);
@@ -54,7 +55,7 @@ public class HardwareRobot {
         leftBack.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         //webcam = hardwareMap.get(WebcamName.class,  "Webcam 1");
-
+        s = hardwareMap.get(Servo.class, "servo");
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
     }

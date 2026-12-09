@@ -10,10 +10,10 @@ public class AutoMadeByTianDong extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        DcMotor frontLeft = hardwareMap.get(DcMotor.class, "fl_drive");
-        DcMotor frontRight = hardwareMap.get(DcMotor.class, "fr_drive");
-        DcMotor backLeft = hardwareMap.get(DcMotor.class, "bl_drive");
-        DcMotor backRight = hardwareMap.get(DcMotor.class, "br_drive");
+        DcMotor frontLeft = hardwareMap.get(DcMotor.class, "lfw");
+        DcMotor frontRight = hardwareMap.get(DcMotor.class, "rfw");
+        DcMotor backLeft = hardwareMap.get(DcMotor.class, "lbw");
+        DcMotor backRight = hardwareMap.get(DcMotor.class, "rbw");
         waitForStart();
         frontLeft.setPower(0.5);
         frontRight.setPower(0.5);
@@ -24,5 +24,6 @@ public class AutoMadeByTianDong extends LinearOpMode {
         frontRight.setPower(0);
         backLeft.setPower(0);
         backRight.setPower(0);
+        //moves the robot forward at half speed for 1 second
     }
 }

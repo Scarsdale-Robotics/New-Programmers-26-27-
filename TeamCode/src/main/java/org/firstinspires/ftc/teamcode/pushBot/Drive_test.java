@@ -11,7 +11,6 @@ public class Drive_test extends LinearOpMode{
     @Override
     public void runOpMode() throws InterruptedException {
         waitForStart();
-        while (opModeIsActive()) {
             if (gamepad1.left_bumper) {
                 speed = 1;
             } else {

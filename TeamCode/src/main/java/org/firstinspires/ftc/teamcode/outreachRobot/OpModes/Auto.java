@@ -4,9 +4,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-@Autonomous(name = "Tian Dong's auto")
+@Autonomous(name = "auto")
 
-public class AutoMadeByTianDong extends LinearOpMode {
+public class Auto extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {

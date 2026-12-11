@@ -6,8 +6,11 @@ public class ServoSubsystem{
     public ServoSubsystem(Servo servoA){
         this.servoA = servoA;
     }
+    public void waiting() throws InterruptedException {
+        servoA.wait();
+    }
     public int getHashCode(){
-        servoA.hashCode();
+        return servoA.hashCode();
     }
     public void close(){
         servoA.close();

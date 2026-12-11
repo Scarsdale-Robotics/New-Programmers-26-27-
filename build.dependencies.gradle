@@ -18,7 +18,11 @@ dependencies {
     implementation 'com.pedropathing:ftc:2.0.2'
     implementation "com.bylazar:graph:1.0.4"
     implementation 'com.pedropathing:telemetry:1.0.0'
+<<<<<<< HEAD
+    implementation 'com.bylazar:fullpanels:1.0.6'
+=======
     implementation 'com.bylazar:fullpanels:1.0.9'
+>>>>>>> ebb3fbd84d8ef1dc280df7eb82e595ce9787e9a4
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.acmerobotics.dashboard:dashboard:0.5.0'
 }

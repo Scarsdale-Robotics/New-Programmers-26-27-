@@ -2,12 +2,11 @@ package org.firstinspires.ftc.teamcode.outreachRobot.OpModes;
 
 import com.bylazar.ftcontrol.panels.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.Teleop.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
+import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 @Configurable
-public class DriveTest extends LinearOpMode {
+public class ControllerDriveTest extends LinearOpMode {
     public static double speed = 0.5;
     @Override
     public void runOpMode() throws InterruptedException {

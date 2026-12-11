@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.util.Timer;
 import com.sun.tools.javac.util.Constants;
 
-import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
+import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 
 //setup
 @Autonomous(name = "BCAuto") //Name of the Program under Driver Station

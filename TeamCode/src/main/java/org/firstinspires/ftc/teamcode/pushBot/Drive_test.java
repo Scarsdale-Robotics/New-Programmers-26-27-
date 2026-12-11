@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.pushBot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Teleop.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
+import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 public class Drive_test extends LinearOpMode{
     public static double speed = 0.5;
     HardwareRobot hr = new HardwareRobot(hardwareMap);

@@ -1,23 +1,42 @@
+
 package org.firstinspires.ftc.teamcode.pushBot;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Teleop.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
-public class Drive_test extends LinearOpMode{
+
+public class Drive_test extends LinearOpMode {
+
     public static double speed = 0.5;
-    HardwareRobot hr = new HardwareRobot(hardwareMap);
-    DriveSubsystem ds = new DriveSubsystem(hr.leftFront, hr.rightFront, hr.leftBack, hr.rightBack);
+
     @Override
     public void runOpMode() throws InterruptedException {
+
+        HardwareRobot hr = new HardwareRobot(hardwareMap);
+
+        DriveSubsystem ds = new DriveSubsystem(
+                hr.leftFront,
+                hr.rightFront,
+                hr.leftBack,
+                hr.rightBack
+        );
+
         waitForStart();
+
         while (opModeIsActive()) {
+
             if (gamepad1.left_bumper) {
-                speed = 1;
+                speed = 1.0;
             } else {
                 speed = 0.5;
             }
-            ds.driveRobotCentric(gamepad1.left_stick_x*speed, -gamepad1.left_stick_y*speed, gamepad1.right_stick_x*speed);
+
+            ds.driveRobotCentric(
+                    gamepad1.left_stick_x * speed,
+                    -gamepad1.left_stick_y * speed,
+                    gamepad1.right_stick_x * speed
+            );
         }
     }
 }

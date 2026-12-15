@@ -7,7 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.outreachRobot.Subsystems.DriveSubsystem2;
 @Configurable
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp 12/15/2026")
 public class TeleOp extends LinearOpMode{
     public static double pos = 0;
     @Override

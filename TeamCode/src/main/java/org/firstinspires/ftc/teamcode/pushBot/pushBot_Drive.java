@@ -27,10 +27,10 @@ public class pushBot_Drive extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            if (gamepad1.left_bumper) {
-                speed = 1.0;
-            } else {
-                speed = 0.5;
+            if (gamepad1.right_stick_y == -1) {
+                speed += 0.1;
+            } else if (gamepad1.right_stick_y == 1){
+                speed += 0.1;
             }
 
             ds.driveFieldCentricReal(

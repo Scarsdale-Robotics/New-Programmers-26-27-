@@ -1,14 +1,15 @@
-
 package org.firstinspires.ftc.teamcode.pushBot;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Teleop.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
+import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 
+@TeleOp(name = "pushBot 12/15")
 public class Drive_test extends LinearOpMode {
 
-    public static double speed = 0.5;
+    public static double speed = 1;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -26,13 +27,7 @@ public class Drive_test extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            if (gamepad1.left_bumper) {
-                speed = 1.0;
-            } else {
-                speed = 0.5;
-            }
-
-            ds.driveRobotCentric(
+            ds.driveRobotCentricReal(
                     gamepad1.left_stick_x * speed,
                     -gamepad1.left_stick_y * speed,
                     gamepad1.right_stick_x * speed

@@ -1,29 +1,41 @@
-package org.firstinspires.ftc.teamcode.outreachRobot.OpModes;
+package org.firstinspires.ftc.teamcode.Teleop.Auto;
 
+import static com.sun.tools.javac.jvm.ByteCodes.error;
+import com.arcrobotics.ftclib.hardware.motors.Motor;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
+import com.pedropathing.util.Timer;
+import org.firstinspires.ftc.teamcode.Teleop.DriveConstants;
 
-@Autonomous(name = "auto")
-
+@Autonomous(name = "Test Auto")
 public class Auto extends LinearOpMode {
+    public Motor m;
+
+    public static double p = 0.1;
+    public static double i = 0.05;
+    public static double d = 0.01;
+    public static double sp = 100;
+    public double lasterr = 0;
+    public Timer t = new Timer();
+    public double lastT = 0;
 
     @Override
     public void runOpMode() throws InterruptedException {
-        DcMotor frontLeft = hardwareMap.get(DcMotor.class, "lfw");
-        DcMotor frontRight = hardwareMap.get(DcMotor.class, "rfw");
-        DcMotor backLeft = hardwareMap.get(DcMotor.class, "lbw");
-        DcMotor backRight = hardwareMap.get(DcMotor.class, "rbw");
+        m = new Motor(hardwareMap, "motor", Motor.GoBILDA.RPM_312);
         waitForStart();
-        frontLeft.setPower(0.5);
-        frontRight.setPower(0.5);
-        backLeft.setPower(0.5);
-        backRight.setPower(0.5);
-        sleep(1000);
-        frontLeft.setPower(0);
-        frontRight.setPower(0);
-        backLeft.setPower(0);
-        backRight.setPower(0);
-        //moves the robot forward at half speed for 1 second
+        while (opModeIsActive()) {
+            double dist = m.getCurrentPosition() * DriveConstants.TPI;
+            double err = sp - dist;
+            double dt = (t.getElapsedTimeSeconds() - lastT);
+            double kp = err*p;
+            double kd = (err - lasterr)/(t.getElapsedTimeSeconds() - lastT);
+            double ki = dt * err;
+            double ut = kp + kd + ki;
+            ut = Math.max(-1, Math.min(ut, 1));
+            m.set(ut);
+            lasterr = err;
+            lastT = t.getElapsedTimeSeconds();
+        }
+
     }
 }

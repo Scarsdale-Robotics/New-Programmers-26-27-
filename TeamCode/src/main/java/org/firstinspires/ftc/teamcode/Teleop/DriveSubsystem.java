@@ -26,6 +26,7 @@ public class DriveSubsystem extends SubsystemBase {
     public double targetX;
     public double targetY;
     public double targetH;
+    public Object driveFieldCentric;
 
     public DriveSubsystem(Motor leftFront,
                           Motor rightFront,

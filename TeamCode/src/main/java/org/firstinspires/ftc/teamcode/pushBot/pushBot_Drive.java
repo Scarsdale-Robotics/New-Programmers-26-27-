@@ -3,10 +3,11 @@ package org.firstinspires.ftc.teamcode.pushBot;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Teleop.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.Teleop.HardwareRobot;
+import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 
-public class Drive_test extends LinearOpMode {
+public class pushBot_Drive extends LinearOpMode {
 
     public static double speed = 0.5;
 
@@ -32,10 +33,11 @@ public class Drive_test extends LinearOpMode {
                 speed = 0.5;
             }
 
-            ds.driveRobotCentric(
+            ds.driveFieldCentricReal(
                     gamepad1.left_stick_x * speed,
                     -gamepad1.left_stick_y * speed,
-                    gamepad1.right_stick_x * speed
+                    gamepad1.right_stick_x * speed,
+                    hr.pinpoint.getHeading(AngleUnit.DEGREES)
             );
         }
     }

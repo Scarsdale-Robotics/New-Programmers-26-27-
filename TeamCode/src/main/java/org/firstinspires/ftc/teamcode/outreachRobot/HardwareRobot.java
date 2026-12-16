@@ -77,7 +77,6 @@ public class HardwareRobot {
         Claw = hardwareMap.get(Servo.class, "Claw");
 
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
-
     }
     public void initPinpoint() {
         pinpoint.setOffsets(5.0,0,DistanceUnit.INCH);

@@ -44,9 +44,9 @@ public class PracticeAuto extends LinearOpMode {
     public Follower follower; //this is what calculates movement vectors
     @Override
     public void runOpMode() throws InterruptedException{
-        //this.robot = new RobotSystem(hardwareMap,this);
+        this.robot = new RobotSystem(hardwareMap,this);
         this.pathTimer.resetTimer();
-        //this.follower = Constants.createFollower(hardwareMap);
+        this.follower = Constants.createFollower(hardwareMap);
         follower.setPose(startPose);
         follower.update();
         buildPaths();
@@ -95,7 +95,7 @@ public class PracticeAuto extends LinearOpMode {
             case 0: //
                 if (!follower.isBusy()) {
                     if (follower.atPose(startPose,3,3)) {
-                        //robot.shooter.shoot();
+                        robot.shooter.shoot();
                         setPathState(1);
                     }
                 }
@@ -129,7 +129,7 @@ public class PracticeAuto extends LinearOpMode {
                         pathF3 = false;
                     }
                     if(follower.atPose(farTransition, 3,3)) {
-                        //robot.shooter.shoot();
+                        robot.shooter.shoot();
                         setPathState(4);
                     }
                 }
@@ -144,7 +144,7 @@ public class PracticeAuto extends LinearOpMode {
                         //robot.intake.set(1);
                         //wait
                         //robot.intake.set(0)
-                        //robot.shooter.shoot();
+                        robot.shooter.shoot();
                         setPathState(5);
                     }
                 }

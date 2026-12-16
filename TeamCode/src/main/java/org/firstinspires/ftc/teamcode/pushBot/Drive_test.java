@@ -10,6 +10,25 @@ import org.firstinspires.ftc.teamcode.outreachRobot.HardwareRobot;
 public class Drive_test extends LinearOpMode {
 
     public static double speed = 1;
+    public double driveTheta;
+    public double driveSpeed;
+    public double turnVelocity;
+    public double gyroAngle;
+
+    Drive_test controller;
+
+    public void driveFieldCentricReal(double strafe, double forward, double turn, double heading) {
+        controller.driveFieldCentric(strafe, forward, turn, heading);
+    }
+
+    public void driveFieldCentric(double gyroAngle, double driveSpeed, double turnVelocity, double angle) {
+        driveFieldCentric(driveTheta, this.driveSpeed, this.turnVelocity, gyroAngle);
+    }
+
+    public void driveFieldCentricPowers(double strafe, double forward, double turn, double gyroAngle) {
+        controller.driveFieldCentric(strafe, forward, turn, gyroAngle);
+    }
+
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -33,5 +52,6 @@ public class Drive_test extends LinearOpMode {
                     gamepad1.right_stick_x * speed
             );
         }
+
     }
 }
